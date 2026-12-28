@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3200;
+const PORT = Number(process.env.E2E_PORT ?? 3200);
 
 /**
  * Runs against a production build with its own database, so the development data is never touched.
@@ -21,7 +21,8 @@ export default defineConfig({
     actionTimeout: 10_000,
   },
   projects: [{ name: "desktop", use: { ...devices["Desktop Chrome"], channel: process.env.E2E_CHANNEL ?? "msedge" } }],
-  webServer: {
+  // E2E_PORT: test a server that is already running, whatever its database.
+  webServer: process.env.E2E_PORT ? undefined : {
     command: "npx tsx scripts/dev.ts --reset --start",
     url: `http://localhost:${PORT}/about`,
     env: { PORT: String(PORT), LOCAL_DB_PORT: "5546", LOCAL_DATA_DIR: ".data/e2e" },

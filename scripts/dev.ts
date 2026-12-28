@@ -57,6 +57,7 @@ async function main(): Promise<void> {
   Object.assign(process.env, {
     DATABASE_URL: database.url,
     DIRECT_URL: database.url,
+    DATABASE_URL_UNPOOLED: database.url,
     UPLOAD_DIR,
     BLOB_STORE_ID: "",
     BLOB_READ_WRITE_TOKEN: "",

@@ -13,7 +13,9 @@ npm run dev
 
 Le site s'ouvre sur http://localhost:3100 avec une base PostgreSQL locale et des données de démonstration. Les comptes sont dans [docs/COMPTES.md](docs/COMPTES.md).
 
-`npm run dev` ne lit jamais la base distante indiquée dans `.env`.
+`npm run dev` ne lit jamais la base distante indiquée dans `.env` ou `.env.local`.
+
+La base d'aperçu est sur Neon (`neon.ts`). `neon deploy` écrit son adresse dans `.env.local`, qui passe avant `.env` pour `npm start`, `npm run dev:remote` et Prisma. `npx tsx scripts/seed-preview.ts` y crée les tables et les données de démonstration, une seule fois.
 
 ## Ce que fait le projet
 
